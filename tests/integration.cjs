@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const L=require('../public/core/integration.js');
+const G=require('../public/core/guest.js');
+const raw=L.run('raw'),early=L.run('early'),late=L.run('late');
+assert.equal(raw.report.groups.T.n+raw.report.groups.C.n,8);
+assert.notEqual(raw.snapshot.assignment.P1,raw.snapshot.assignment.P2);
+assert.equal(early.report.groups.T.n+early.report.groups.C.n,7);
+assert.equal(early.report.cross,0);
+assert.deepEqual(late.snapshot.assignment,raw.snapshot.assignment);
+assert.deepEqual(late.report.groups,raw.report.groups);
+assert.equal(late.report.cross,1);
+assert.equal(late.report.blocked,true);
+assert.deepEqual(L.run('late',true).report.groups,late.report.groups);
+assert.equal(L.run('late',true).report.diagnostics.dup,late.events.length);
+assert.equal(early.report.groups.T.visits+early.report.groups.C.visits,raw.report.groups.T.visits+raw.report.groups.C.visits);
+const profiles=L.profiles();profiles[1].verifiedId='CONFLICT';
+assert(G.canMerge(profiles,['P1','P2'],'R-DEMO',70,'operator'));
+console.log('12 shared-contract assertions passed');
