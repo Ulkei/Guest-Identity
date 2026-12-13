@@ -1,0 +1,52 @@
+{
+  "node": "v22.16.0",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "seed": 20261213,
+  "threshold": 70,
+  "method": "median of 3 indexed runs; full reference single run on 1000; excludes data generation",
+  "results": [
+    {
+      "n": 1000,
+      "possible": 124554,
+      "compared": 242,
+      "tp": 147,
+      "fp": 18,
+      "fn": 94,
+      "tn": 124295,
+      "blocked": 52,
+      "disputed": 91,
+      "precision": 0.8909090909090909,
+      "recall": 0.6099585062240664,
+      "ms": 7.1946,
+      "fullMs": 613.342671
+    },
+    {
+      "n": 10000,
+      "possible": 12496106,
+      "compared": 2428,
+      "tp": 1428,
+      "fp": 167,
+      "fn": 1016,
+      "tn": 12493495,
+      "blocked": 568,
+      "disputed": 967,
+      "precision": 0.8952978056426333,
+      "recall": 0.5842880523731587,
+      "ms": 49.383639
+    },
+    {
+      "n": 100000,
+      "possible": 1249958240,
+      "compared": 24654,
+      "tp": 14792,
+      "fp": 1917,
+      "fn": 10007,
+      "tn": 1249931524,
+      "blocked": 5359,
+      "disputed": 9893,
+      "precision": 0.8852714106170327,
+      "recall": 0.5964756643413041,
+      "ms": 476.568615
+    }
+  ]
+}
