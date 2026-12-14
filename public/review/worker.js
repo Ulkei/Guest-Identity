@@ -1,0 +1,2 @@
+importScripts('../core/guest.js','../core/review.js');
+self.onmessage=({data:{n,seed}})=>{try{const records=ReviewPlus.fixture(n,seed),result=ReviewPlus.measure(records),byId=new Map(records.map(r=>[r.id,r]));result.examples=result.examples.map(p=>({...p,profiles:p.ids.map(id=>{const {name,phone,email,verifiedId}=byId.get(id);return {id,name,phone,email,verifiedId}})}));self.postMessage({seed,result});}catch(e){self.postMessage({error:e.message});}};
